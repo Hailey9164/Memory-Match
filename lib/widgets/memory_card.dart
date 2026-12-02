@@ -8,6 +8,7 @@ class MemoryCardTile extends StatelessWidget {
     super.key,
     required this.card,
     required this.onTap,
+    required this.themeName,
   });
 
   // Card to display
@@ -15,6 +16,9 @@ class MemoryCardTile extends StatelessWidget {
 
   // Function to call when the card is tapped
   final VoidCallback onTap;
+
+  // Theme selected 
+  final String themeName;
 
   @override
   Widget build(BuildContext context) {
@@ -32,14 +36,14 @@ class MemoryCardTile extends StatelessWidget {
 
   // Chooses the image to display based on the card's state
   String cardImagePath() {
-    const folder = 'assets/cardThemes/animals';
+    final folder = 'assets/cardThemes/$themeName';
     // Show the back of the card if it's face down
     if (card.isFaceDown) {
       return '$folder/card_back.png';
     }
 
-    // Animal theme
-    final faces = [
+    // Animal faces
+    final animalFaces = [
       'bear',
       'cat',
       'dog',
@@ -52,9 +56,54 @@ class MemoryCardTile extends StatelessWidget {
       'penguin',
       'pig',
       'rabbit',
+      ];
+
+    // Color faces
+    final colorFaces = [
+      'amber',
+      'blue',
+      'brown',
+      'coral',
+      'gray',
+      'green',
+      'lime',
+      'magenta',
+      'pink',
+      'sky',
+      'teal',
+      'violet',
     ];
 
-    // Uses the pair ID to choose an animal
+    // Shape faces
+    final shapeFaces = [
+      'circle',
+      'diamond',
+      'heart',
+      'hexagon',
+      'moon',
+      'pentagon',
+      'plus',
+      'ring',
+      'sparkle',
+      'square',
+      'star',
+      'triangle',
+    ];
+
+    // Stores list for selected theme
+    late final List<String> faces;
+
+    // Set faces
+    if (themeName == 'colors') {
+      faces = colorFaces;
+    } else if (themeName == 'shapes'){
+      faces = shapeFaces;
+    } else {
+      // Animals is the default theme
+      faces = animalFaces;
+    }
+
+    // Used pair ID to choose image name
     final face = faces[card.pairId % faces.length];
 
     // Shows the matched image if the card is matched, otherwise shows the face image
