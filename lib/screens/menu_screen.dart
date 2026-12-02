@@ -5,18 +5,28 @@ import '../widgets/difficulty_button.dart';
 import 'game_screen.dart';
 
 /// The first screen: the player picks a difficulty and a new round starts.
-class MenuScreen extends StatelessWidget {
+///  Needs to be stateful since the selected theme can change
+class MenuScreen extends StatefulWidget {
   const MenuScreen({super.key});
 
-  /// Opens the game board for the chosen grid size.
+  @override
+  State<MenuScreen> createState() => _MenuScreenState();
+}
+
+class _MenuScreenState extends State<MenuScreen> {
+  // Animals is selected by default.
+  String selectedTheme = 'animals';
+
   void _startGame(BuildContext context, GridSize size) {
     Navigator.of(context).push(
       MaterialPageRoute<void>(
-        builder: (context) => GameScreen(gridSize: size),
+        builder: (context) => GameScreen(
+          gridSize: size,
+          themeName: selectedTheme,
+        ),
       ),
     );
   }
-
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -70,6 +80,59 @@ class MenuScreen extends StatelessWidget {
                 ],
               ),
             ),
+          ),
+        ),
+      ),
+
+      bottomNavigationBar: SafeArea(
+        child: Padding(
+          padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                'Choose a theme:',
+                style: TextStyle(fontSize: 18),
+              ),
+
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Radio<String>(
+                    value: 'animals',
+                    groupValue: selectedTheme,
+                    onChanged: (value) {
+                      setState(() {
+                        selectedTheme = value!;
+                      });
+                    },
+                  ),
+                  const Text('Animals'),
+
+                  Radio<String>(
+                    value: 'colors',
+                    groupValue: selectedTheme,
+                    onChanged: (value) {
+                      setState(() {
+                        selectedTheme = value!;
+                      });
+                    },
+                  ),
+                  const Text('Colors'),
+
+                  Radio<String>(
+                    value: 'shapes',
+                    groupValue: selectedTheme,
+                    onChanged: (value) {
+                      setState(() {
+                        selectedTheme = value!;
+                      });
+                    },
+                  ),
+                  const Text('Shapes'),
+                ],
+              ),
+            ],
           ),
         ),
       ),

@@ -11,10 +11,13 @@ import 'win_screen.dart';
 import 'pause_screen.dart';
 
 class GameScreen extends StatefulWidget {
-  const GameScreen({super.key, this.gridSize = GridSize.medium});
+  const GameScreen({super.key, this.gridSize = GridSize.medium, this.themeName = 'animals'});
 
   // The difficulty to play: Easy, Medium, or Hard.
   final GridSize gridSize;
+
+  // Theme for the cards
+  final String themeName;
 
   @override
   State<GameScreen> createState() {
@@ -63,6 +66,7 @@ class _GameScreenState extends State<GameScreen> {
           gridSize: widget.gridSize,
           seconds: game.seconds,
           moves: game.moves,
+          themeName: widget.themeName,
         ),
       ),
     );
@@ -153,6 +157,8 @@ class _GameScreenState extends State<GameScreen> {
                                 return MemoryCardTile(
                                   // Sends the card to the card widget.
                                   card: card,
+                                  // Gets theme
+                                  themeName: widget.themeName,
 
                                   // Sends the card's ID to the
                                   // MemoryGame logic when tapped.

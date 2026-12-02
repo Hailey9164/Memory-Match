@@ -13,6 +13,7 @@ class WinScreen extends StatelessWidget {
     required this.gridSize,
     required this.seconds,
     required this.moves,
+    required this.themeName,
   });
 
   /// The difficulty that was just played.
@@ -23,6 +24,9 @@ class WinScreen extends StatelessWidget {
 
   /// The final move count of the round.
   final int moves;
+
+  // Selected theme from menu
+  final String themeName;
 
   @override
   Widget build(BuildContext context) {
@@ -83,7 +87,10 @@ class WinScreen extends StatelessWidget {
                     onPressed: () {
                       Navigator.of(context).pushReplacement(
                         MaterialPageRoute(
-                          builder: (_) => GameScreen(gridSize: gridSize),
+                          builder: (_) => GameScreen(
+                            gridSize: gridSize,
+                            themeName: themeName,
+                            ),
                         ),
                       );
                     },
