@@ -98,7 +98,7 @@ Work top to bottom: each phase depends on the one before it. When a task is done
 - [X] Add a pause button that also pauses the timer (initials: AB)
 - [X] Add selectable card themes (animals, shapes, colors) with a way to choose one (initials: AB)
 - [ ] Save the best time and fewest moves for each difficulty on the device, and show them in the menu or on the win screen (initials: ___)
-- [ ] On the you win screen add an option to change the theme (initials: ___)
+- [X] On the you win screen add an option to change the theme (initials: HC)
 - [ ] On pause screen add: restart, change difficulty, change theme (initials: ___)
 
 ### Phase 8: Final testing and polish 
