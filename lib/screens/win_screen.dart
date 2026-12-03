@@ -111,7 +111,7 @@ class WinScreen extends StatelessWidget {
                     style: OutlinedButton.styleFrom(
                       minimumSize: const Size.fromHeight(48),
                     ),
-                    child: const Text('Change difficulty'),
+                    child: const Text('Change difficulty or Theme'),
                   ),
                 ],
               ),
