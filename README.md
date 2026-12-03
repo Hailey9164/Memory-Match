@@ -98,10 +98,13 @@ Work top to bottom: each phase depends on the one before it. When a task is done
 - [X] Add a pause button that also pauses the timer (initials: AB)
 - [X] Add selectable card themes (animals, shapes, colors) with a way to choose one (initials: AB)
 - [ ] Save the best time and fewest moves for each difficulty on the device, and show them in the menu or on the win screen (initials: ___)
+- [ ] On the you win screen add an option to change the theme (initials: ___)
+- [ ] On pause screen add: restart, change difficulty, change theme (initials: ___)
 
 ### Phase 8: Final testing and polish 
 
 - [ ] Test every level and every extra feature on a real phone (initials: ___)
 - [ ] Fix remaining bugs (initials: ___)
+- [ ] Pause timer when you leave the app
 - [ ] Playtest and tune the score formula so it feels fair (initials: ___)
 - [ ] Polish spacing, colors, and text on every screen (initials: ___)
