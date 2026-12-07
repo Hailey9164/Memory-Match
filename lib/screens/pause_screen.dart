@@ -30,7 +30,7 @@ class PauseScreen extends StatelessWidget {
                   ),
                 ),
 
-                const SizedBox(height: 20),
+                const SizedBox(height: 12),
 
               // Resume button
                 SizedBox (
@@ -48,6 +48,44 @@ class PauseScreen extends StatelessWidget {
                     child: const Text('Resume'),
                   ),
                 ),
+
+                const SizedBox(height: 12),
+
+                // Restart Button
+                SizedBox(
+                  width: 100,
+                  height: 50,
+                  child: OutlinedButton (
+                    onPressed: () {
+                      game.restart();
+
+                      Navigator.of(context).pop();
+                    },
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(48),
+                    ),
+                    child: const Text('Restart'),
+                  ),
+                ),
+
+                const SizedBox(height: 12),
+
+                // Menu button
+                SizedBox(
+                  width: 100,
+                  height: 50,
+                  child: OutlinedButton(
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                      Navigator.of(context).pop();
+
+                    },
+                    style: OutlinedButton.styleFrom(
+                      minimumSize: const Size.fromHeight(48),
+                    ),
+                    child: const Text('Menu'),
+                  ),
+                )
               ],
             ),
          ),

@@ -14,6 +14,8 @@ class WinScreen extends StatelessWidget {
     required this.seconds,
     required this.moves,
     required this.themeName,
+    required this.bestTime,
+    required this.fewestMoves,
   });
 
   /// The difficulty that was just played.
@@ -27,6 +29,12 @@ class WinScreen extends StatelessWidget {
 
   // Selected theme from menu
   final String themeName;
+
+  // The best time
+  final int? bestTime;
+
+// The fewest moves
+  final int? fewestMoves;
 
   @override
   Widget build(BuildContext context) {
@@ -76,6 +84,14 @@ class WinScreen extends StatelessWidget {
                         child: _Result(label: 'Moves', value: '$moves'),
                       ),
                     ],
+                  ),
+
+                  Text(
+                    'Best time: ${bestTime ?? '--'} seconds',
+                  ),
+
+                  Text(
+                    'Fewest moves: ${fewestMoves ?? '--'}',
                   ),
 
                   const SizedBox(height: 40),
