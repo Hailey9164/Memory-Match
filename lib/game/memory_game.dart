@@ -27,6 +27,10 @@ class MemoryGame extends ChangeNotifier {
   final Duration mismatchDelay;
   final List<MemoryCard> _cards;
 
+  // Locally store the best/fewest scores
+  static final Map<GridSize, int> _bestTimes = {};
+  static final Map<GridSize, int> _fewestMoves = {};
+
   /// Set while two cards that do not match are waiting to flip back.
   Timer? _mismatchTimer;
 
@@ -128,6 +132,8 @@ class MemoryGame extends ChangeNotifier {
   /// pause after a mismatch, and after the round is won. The new board is
   /// always a new random one, even if the game was first dealt with a seed.
   void restart() {
+    _isPaused = false;
+
     // Stop a pending flip-back, so it cannot flip cards on the new board.
     _mismatchTimer?.cancel();
     _mismatchTimer = null;
@@ -136,11 +142,11 @@ class MemoryGame extends ChangeNotifier {
     _stopClock();
     _started = false;
     _seconds = 0;
+    _moves = 0;
 
     _cards
       ..clear()
       ..addAll(buildDeck(size));
-    _moves = 0;
     notifyListeners();
   }
 
@@ -213,4 +219,31 @@ class MemoryGame extends ChangeNotifier {
     _startClock();
     notifyListeners();
   }
+
+  // Saves score if it's better than previous score
+  void saveBestScore() {
+    final oldBestTime = _bestTimes[size];
+    final oldFewestMoves = _fewestMoves[size];
+
+    // If new score is better, save it
+    if (oldBestTime == null || _seconds < oldBestTime) {
+      _bestTimes[size] = _seconds;
+    }
+
+    if (oldFewestMoves == null || _moves < oldFewestMoves) {
+      _fewestMoves[size] = _moves;
+    }
+  }
+
+  // Gets best time for current size/difficulty
+  int? get bestTime {
+    return _bestTimes[size];
+  }
+
+  // Gets the fewest moves for the current size/difficulty
+  int? get fewestMoves {
+    return _fewestMoves[size];
+  }
+
+
 }
