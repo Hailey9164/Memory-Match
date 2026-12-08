@@ -25,16 +25,22 @@ class GameScreen extends StatefulWidget {
   }
 }
 
-class _GameScreenState extends State<GameScreen> {
+class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
   late final MemoryGame game;
 
   /// Waits a moment after the last match, so the player sees it before the
   /// win screen appears.
   Timer? _winTimer;
 
+  // Tracks whether the app paused the game automatically
+  bool _pausedByLifecycle = false;
+
   @override
   void initState() {
     super.initState();
+
+    // Watches when the app leaves or returnes to the screen
+    WidgetsBinding.instance.addObserver(this);
 
     // Creates the game using the grid chosen on the menu.
     game = MemoryGame(
@@ -59,6 +65,8 @@ class _GameScreenState extends State<GameScreen> {
     // Restart may have been pressed during the short wait.
     if (!mounted || !game.isWon) return;
 
+    game.saveBestScore();
+
     // Replaces the board, so the screens are Menu, then Win.
     Navigator.of(context).pushReplacement(
       MaterialPageRoute(
@@ -67,6 +75,8 @@ class _GameScreenState extends State<GameScreen> {
           seconds: game.seconds,
           moves: game.moves,
           themeName: widget.themeName,
+          bestTime: game.bestTime,
+          fewestMoves: game.fewestMoves,
         ),
       ),
     );
@@ -74,10 +84,36 @@ class _GameScreenState extends State<GameScreen> {
 
   @override
   void dispose() {
+    // Stop watching app lifecycle changes
+    WidgetsBinding.instance.removeObserver(this);
+    
     // Stops pending timers so they cannot run after the screen is gone.
     _winTimer?.cancel();
     game.dispose();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState (AppLifecycleState state) {
+    // When the app is idle
+    if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.hidden || 
+        state == AppLifecycleState.paused) {
+          // Don't pause again if player paused manually
+          if (!game.isPaused && game.isTimerRunning) {
+            game.pause();
+            _pausedByLifecycle = true;
+          }
+        }
+      
+      // The app is visible again
+      if (state == AppLifecycleState.resumed) {
+        // Only resume if the app paused the game
+        if (_pausedByLifecycle) {
+          game.resume();
+          _pausedByLifecycle = false;
+        }
+      }
   }
 
   @override
