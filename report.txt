@@ -1,0 +1,43 @@
+The names of everyone on the team: Hailey Campbell, Ashley Battung
+
+For each person listed, indicate which part(s) of the app they worked on: See GitHub README. 
+https://github.com/Hailey9164/Memory-Match 
+
+List the major features of your app: 
+- Memory match game: Flip two cards at a time and find all the matching pairs.
+- 3 difficulties (Easy, Medium, Hard): The grids are 3 × 4, 4 × 4 and 4 × 6. A harder board is worth more points.
+- Pause menu: Pause mid-round and continue or quit from the menu.
+- Restart option: Reshuffle and start a new round on the same difficulty.
+- 3 different themes (Animals, Colors, Shapes): Each theme has its own card art.
+- Timer: It starts on the first flip and stops on the last match.
+- Move counter: Two flips count as one move.
+- Score: A faster time scores higher, with a multiplier for each difficulty.
+- Saves best time and fewest moves: Your best results are kept between sessions.
+- Win screen: It shows the time, moves and score, with Play again and Change difficulty buttons.
+- Klondike shuffle: Each board is shuffled the same way as in your Klondike game.
+- Tap lock: Taps are ignored while two mismatched cards are showing, so you can't flip a third card
+
+List any features you would be interested in adding in the future, to complete your app:
+- Levels with preset girds that get progressively harder
+- More themes
+- Global best scores
+
+Did you have any major problems in the creation of the app?
+- We had several issues with the emulator
+- 
+
+List what you learned about the app.
+- Keep game logic separate from the screens. The rules (flipping, matching, moves, timer, score) live in MemoryGame and the other game files. The screens only display them, which made the logic easy to test.
+ChangeNotifier keeps the UI up to date. The game announces changes and the board rebuilds, so we didn't have to update each widget by hand.
+
+- Shuffling is reusable. Dart's built-in shuffle from our Klondike game worked for the card deck, and a seed lets us replay the same board for testing.
+
+- Timers must be cleaned up. The mismatch flip-back and the game clock both had to be cancelled when the screen closed or the game restarted, or they could change a board that's no longer there.
+
+- Layout has to adapt to the screen. Keeping every card in an 8:11 shape on three different grid sizes meant calculating the card size instead of hard-coding it.
+
+- Image assets must be registered. The card images only load once their folders are listed in pubspec.yaml. Separate images for the card back, face-up and matched states made it easy to add new themes.
+
+- Android setup can be the hard part. We had to accept the Android licenses and troubleshoot emulator problems, such as the white screen, before the app would run there. It had worked fine on Windows.
+
+- Working as a team needs clear ownership. The checklist with initials, and each person owning a phase, kept us from overwriting each other's files.
