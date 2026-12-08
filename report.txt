@@ -1,7 +1,67 @@
 The names of everyone on the team: Hailey Campbell, Ashley Battung
 
-For each person listed, indicate which part(s) of the app they worked on: See GitHub README. 
+
+For each person listed, indicate which part(s) of the app they worked on: See GitHub README. Hailey Campbell as HC and Ashley Battung as AB.
+
 https://github.com/Hailey9164/Memory-Match 
+
+Hailey Campbell (HC):
+
+Setup and design
+- Created the project and pushed it to the shared GitHub repo
+- Turned the UI sketches into wireframes (menu, board, win screen)
+- Designed the cards (face down, face up, matched)
+
+Core game logic
+- Card model (pair ID and state)
+- Shuffle adapted from the Klondike project
+- Deck builder (pairs plus shuffle for any grid size)
+- Flip logic, match logic, and tap locking during comparison
+- Move counter and win detection
+
+Difficulty and navigation
+- Difficulty menu (Easy, Medium, Hard)
+- Easy (3 × 4) and Hard (4 × 6) grids
+- Restart and Menu buttons on the board
+- Navigation between menu and board
+
+Timer, score, and win screen
+- Timer (starts on first flip, stops on last match
+- Time and move display on the board
+- Score formula with difficulty multipliers
+- Win screen showing time, moves, and score
+- Play again and Change difficulty buttons
+- Milestone: menu → board → win screen working on all three levels
+
+Testing and extras
+- Played through Easy, Medium, and Hard on an emulator and fixed bugs
+- Added a change-theme option on the win screen
+
+
+Ashley Battung (AB):
+
+Game board screen
+- Responsive card grid that fits any grid size
+- Three card looks (face down, face up, matched)
+- Connected the board to the game logic so taps flip real cards
+- Milestone: a full Medium (4 × 4) game playable to the end
+
+Testing
+- Edge cases: fast tapping, tapping the same card twice, leaving the app mid-game, rotating the phone
+
+Extra features
+- Pause button that also pauses the timer
+- Selectable card themes (animals, shapes, colors) with a way to choose one
+- Best time and fewest moves saved per difficulty on the device and shown in the menu or win screen
+- Pause screen options: restart, change difficulty, change theme
+
+Final testing and polish
+- Tested every level and extra feature on a real phone
+- Fixed remaining bugs
+- Paused the timer when leaving the app
+- Playtested and tuned the score formula
+- Polished spacing, colors, and text on every screen
+
 
 List the major features of your app: 
 - Memory match game: Flip two cards at a time and find all the matching pairs.
@@ -17,14 +77,15 @@ List the major features of your app:
 - Klondike shuffle: Each board is shuffled the same way as in your Klondike game.
 - Tap lock: Taps are ignored while two mismatched cards are showing, so you can't flip a third card
 
+
 List any features you would be interested in adding in the future, to complete your app:
 - Levels with preset girds that get progressively harder
 - More themes
 - Global best scores
 
+
 Did you have any major problems in the creation of the app?
 - We had several issues with the emulator
-- 
 
 List what you learned about the app.
 - Keep game logic separate from the screens. The rules (flipping, matching, moves, timer, score) live in MemoryGame and the other game files. The screens only display them, which made the logic easy to test.
