@@ -103,8 +103,8 @@ Work top to bottom: each phase depends on the one before it. When a task is done
 
 ### Phase 8: Final testing and polish 
 
-- [ ] Test every level and every extra feature on a real phone (initials: ___)
-- [ ] Fix remaining bugs (initials: ___)
-- [ ] Pause timer when you leave the app
-- [ ] Playtest and tune the score formula so it feels fair (initials: ___)
-- [ ] Polish spacing, colors, and text on every screen (initials: ___)
+- [X] Test every level and every extra feature on a real phone (initials: AB)
+- [X] Fix remaining bugs (initials: AB)
+- [X] Pause timer when you leave the app (initials: AB)
+- [X] Playtest and tune the score formula so it feels fair (initials: AB)
+- [X] Polish spacing, colors, and text on every screen (initials: AB)
